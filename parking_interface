@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<body>
+  <h2>Parking</h2>
+  <div>Total: <span id="total">--</span></div>
+  <div>Occupied: <span id="occupied">--</span></div>
+  <div>Free: <span id="free">--</span></div>
+<script>
+const STATUS_URL = "https://your-api.example.com/status"; // can be Supabase REST or your API
+async function fetchStatus(){
+  try{
+    const r = await fetch(STATUS_URL);
+    const j = await r.json();
+    document.getElementById("total").textContent = j.total;
+    document.getElementById("occupied").textContent = j.occupied;
+    document.getElementById("free").textContent = j.free;
+  }catch(e){ console.log(e) }
+}
+setInterval(fetchStatus,1000);
+fetchStatus();
+</script>
+</body>
+</html>
